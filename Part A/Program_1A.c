@@ -14,11 +14,11 @@ struct Book
 struct Book* create(int n)
 {
     int i;
-    struct Book *books;
+    struct Book *b;
 
     /* Dynamically allocate memory */
-    books = (struct Book*)malloc(n * sizeof(struct Book));
-    if (books == NULL)
+    b = (struct Book*)malloc(n * sizeof(struct Book));
+    if (b == NULL)
     {
         printf("Memory allocation failed.\n");
         return NULL;
@@ -28,31 +28,31 @@ struct Book* create(int n)
     {
         printf("\nEnter details of Book %d\n", i + 1);
         printf("Book ID: ");
-        scanf("%d", &books[i].Book_ID);
+        scanf("%d", &b[i].Book_ID);
         printf("Title: ");
-        scanf(" %[^\n]", books[i].Title);
+        scanf(" %[^\n]", b[i].Title);
         printf("Author: ");
-        scanf(" %[^\n]", books[i].Author);
+        scanf(" %[^\n]", b[i].Author);
         printf("Price: ");
-        scanf("%f", &books[i].Price);
-        books[i].Status = 1; // Default to Available
+        scanf("%f", &b[i].Price);
+        b[i].Status = 1; // Default to Available
     }
 
-    return books;
+    return b;
 }
 
 /* Function to display all book records */
-void display(struct Book books[], int n)
+void display(struct Book b[], int n)
 {
     int i;
     printf("\n---- BOOK RECORDS -----------\n");
     for (i = 0; i < n; i++)
     {
-        printf("\nBook ID             : %d", books[i].Book_ID);
-        printf("\nTitle               : %s", books[i].Title);
-        printf("\nAuthor              : %s", books[i].Author);
-        printf("\nPrice               : %.2f", books[i].Price);
-        if (books[i].Status == 1)
+        printf("\nBook ID             : %d", b[i].Book_ID);
+        printf("\nTitle               : %s", b[i].Title);
+        printf("\nAuthor              : %s", b[i].Author);
+        printf("\nPrice               : %.2f", b[i].Price);
+        if (b[i].Status == 1)
             printf("\nAvailability Status : Available\n");
         else
             printf("\nAvailability Status : Issued\n");
@@ -60,7 +60,7 @@ void display(struct Book books[], int n)
 }
 
 /* Function to search a book using Book ID */
-void search(struct Book books[], int n)
+void search(struct Book b[], int n)
 {
     int id;
     int i;
@@ -70,14 +70,14 @@ void search(struct Book books[], int n)
 
     for (i = 0; i < n; i++)
     {
-        if (books[i].Book_ID == id)
+        if (b[i].Book_ID == id)
         {
             printf("\nBook Found!\n");
-            printf("Book ID             : %d\n", books[i].Book_ID);
-            printf("Title               : %s\n", books[i].Title);
-            printf("Author              : %s\n", books[i].Author);
-            printf("Price               : %.2f\n", books[i].Price);
-            if (books[i].Status == 1)
+            printf("Book ID             : %d\n", b[i].Book_ID);
+            printf("Title               : %s\n", b[i].Title);
+            printf("Author              : %s\n", b[i].Author);
+            printf("Price               : %.2f\n", b[i].Price);
+            if (b[i].Status == 1)
                 printf("Availability Status : Available\n");
             else
                 printf("Availability Status : Issued\n");
@@ -89,7 +89,7 @@ void search(struct Book books[], int n)
 }
 
 /* Function to issue a book */
-void issueBook(struct Book books[], int n)
+void issueBook(struct Book b[], int n)
 {
     int id;
     int i;
@@ -99,11 +99,11 @@ void issueBook(struct Book books[], int n)
 
     for (i = 0; i < n; i++)
     {
-        if (books[i].Book_ID == id)
+        if (b[i].Book_ID == id)
         {
-            if (books[i].Status == 1)
+            if (b[i].Status == 1)
             {
-                books[i].Status = 0;
+                b[i].Status = 0;
                 printf("Book issued successfully.\n");
             }
             else
@@ -118,7 +118,7 @@ void issueBook(struct Book books[], int n)
 }
 
 /* Function to return a book */
-void returnBook(struct Book books[], int n)
+void returnBook(struct Book b[], int n)
 {
     int id;
     int i;
@@ -128,11 +128,11 @@ void returnBook(struct Book books[], int n)
 
     for (i = 0; i < n; i++)
     {
-        if (books[i].Book_ID == id)
+        if (b[i].Book_ID == id)
         {
-            if (books[i].Status == 0)
+            if (b[i].Status == 0)
             {
-                books[i].Status = 1;
+                b[i].Status = 1;
                 printf("Book returned successfully.\n");
             }
             else
@@ -149,7 +149,7 @@ void returnBook(struct Book books[], int n)
 /* Main function */
 int main()
 {
-    struct Book *books = NULL;
+    struct Book *b = NULL;
     int n;
     int choice;
 
@@ -177,58 +177,58 @@ int main()
         switch (choice)
         {
             case 1:
-                if (books != NULL)
+                if (b != NULL)
                 {
-                    free(books);
+                    free(b);
                 }
-                books = create(n);
-                if (books != NULL)
+                b = create(n);
+                if (b != NULL)
                 {
                     printf("\nBook records added successfully.\n");
                 }
                 break;
 
             case 2:
-                if (books == NULL)
+                if (b == NULL)
                 {
                     printf("\nPlease add book records first.\n");
                 }
                 else
                 {
-                    display(books, n);
+                    display(b, n);
                 }
                 break;
 
             case 3:
-                if (books == NULL)
+                if (b == NULL)
                 {
                     printf("\nPlease add book records first.\n");
                 }
                 else
                 {
-                    search(books, n);
+                    search(b, n);
                 }
                 break;
 
             case 4:
-                if (books == NULL)
+                if (b == NULL)
                 {
                     printf("\nPlease add book records first.\n");
                 }
                 else
                 {
-                    issueBook(books, n);
+                    issueBook(b, n);
                 }
                 break;
 
             case 5:
-                if (books == NULL)
+                if (b == NULL)
                 {
                     printf("\nPlease add book records first.\n");
                 }
                 else
                 {
-                    returnBook(books, n);
+                    returnBook(b, n);
                 }
                 break;
 
@@ -241,11 +241,6 @@ int main()
         }
     } while (choice != 6);
 
-    /* Release dynamically allocated memory */
-    if (books != NULL)
-    {
-        free(books);
-    }
-
+    free(b);
     return 0;
 }
