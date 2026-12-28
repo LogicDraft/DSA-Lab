@@ -3,13 +3,13 @@
 #define MAX 5
 
 int queue[MAX];
-int front = -1, rear = -1, count = 0;
+int front = -1, rear = -1;
 
 void addJob()
 {
     int job;
 
-    if(count == MAX)
+    if(rear == MAX - 1)
     {
         printf("\nQueue Overflow!\n");
         return;
@@ -21,16 +21,14 @@ void addJob()
     if(front == -1)
         front = 0;
 
-    rear = (rear + 1) % MAX;
-    queue[rear] = job;
-    count++;
+    queue[++rear] = job;
 
     printf("\nPrint job added successfully.\n");
 }
 
 void processJob()
 {
-    if(count == 0)
+    if(front == -1 || front > rear)
     {
         printf("\nQueue Underflow!\n");
         return;
@@ -38,25 +36,45 @@ void processJob()
 
     printf("\nProcessing Print Job: %d\n", queue[front]);
 
-    if(count == 1) front = rear = -1;
-    else front = (front + 1) % MAX;
-    count--;
+    if(front == rear)
+    {
+        front = rear = -1;
+    }
+    else
+    {
+        front++;
+    }
 }
 
 void displayCount()
 {
-    printf("\nNumber of print jobs waiting: %d\n", count);
+    if(front == -1)
+    {
+        printf("\nNo print jobs waiting.\n");
+    }
+    else
+    {
+        printf("\nNumber of print jobs waiting: %d\n",
+               rear - front + 1);
+    }
 }
 
 void display()
 {
     int i;
 
-    int index;
-    if(count == 0) { printf("\nPrinter Queue is Empty.\n"); return; }
+    if(front == -1)
+    {
+        printf("\nPrinter Queue is Empty.\n");
+        return;
+    }
+
     printf("\nPrint Jobs in Queue:\n");
-    index = front;
-    for(i = 0; i < count; i++) { printf("%d ", queue[index]); index = (index + 1) % MAX; }
+
+    for(i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
 
     printf("\n");
 }

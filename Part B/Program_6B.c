@@ -12,8 +12,8 @@ void createGraph()
 {
     int i, j, roads;
 
-    printf("Enter number of cities (1-20): ");
-    if(scanf("%d", &n) != 1 || n < 1 || n > 20) { n = 0; printf("Invalid number of cities.\n"); return; }
+    printf("Enter number of cities: ");
+    scanf("%d", &n);
 
     for(i = 0; i < n; i++)
     {
@@ -28,7 +28,7 @@ void createGraph()
     }
 
     printf("Enter number of roads: ");
-    if(scanf("%d", &roads) != 1 || roads < 0 || roads > n * (n - 1) / 2) { n = 0; printf("Invalid number of roads.\n"); return; }
+    scanf("%d", &roads);
 
     for(i = 0; i < roads; i++)
     {
@@ -37,7 +37,6 @@ void createGraph()
         printf("Enter city numbers connected by road: ");
         scanf("%d%d", &u, &v);
 
-        if(u < 1 || u > n || v < 1 || v > n || u == v) { printf("Invalid road endpoints.\n"); i--; continue; }
         adj[u-1][v-1] = 1;
         adj[v-1][u-1] = 1;
     }
@@ -50,7 +49,6 @@ void displayGraph()
 {
     int i, j;
 
-    if(n <= 0) { printf("\nCreate the graph first.\n"); return; }
     printf("\nAdjacency Matrix:\n");
 
     for(i = 0; i < n; i++)
@@ -99,7 +97,6 @@ void reachableCities()
     char name[30];
     int v, i, found = 0;
 
-    if(n <= 0) { printf("\nCreate the graph first.\n"); return; }
     printf("Enter starting city: ");
     scanf(" %[^\n]", name);
 
@@ -138,7 +135,6 @@ void checkConnection()
     char a[30], b[30];
     int u, v, i;
 
-    if(n <= 0) { printf("\nCreate the graph first.\n"); return; }
     printf("Enter first city: ");
     scanf(" %[^\n]", a);
 

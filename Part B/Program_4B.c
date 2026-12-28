@@ -106,8 +106,9 @@ int main()
                 printf("Enter numeric key: ");
                 scanf("%d", &key);
 
-                if(search(root, key) != NULL) printf("\nDuplicate key not inserted.\n");
-                else { root = insert(root, key); printf("\nInformation inserted successfully.\n"); }
+                root = insert(root, key);
+
+                printf("\nInformation inserted successfully.\n");
                 break;
 
             case 2:
