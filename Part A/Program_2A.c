@@ -139,6 +139,9 @@ int main()
     printf("\nEnter first matrix:\n");
     read(a, r, c);
 
+    printf("\nEnter second matrix:\n");
+    read(b, r, c);
+
     printf("\nFirst Sparse Matrix:");
     display(a);
 
@@ -147,14 +150,18 @@ int main()
     printf("\nTranspose of First Matrix:");
     display(t);
 
-    printf("\nEnter second matrix:\n");
-    read(b, r, c);
 
     printf("\nSecond Sparse Matrix:");
     display(b);
 
+    transpose(b, t);
+
+    printf("\nTranspose of Second Matrix:");
+    display(t);
+
     printf("\nAddition of Two Matrices:");
     add(a, b, sum);
+    
 
     if(a[0].row == b[0].row &&
        a[0].col == b[0].col)
