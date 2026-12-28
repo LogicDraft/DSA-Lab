@@ -133,8 +133,9 @@ int main()
 
     int r, c;
 
-    printf("Enter rows and columns: ");
-    scanf("%d%d", &r, &c);
+    printf("Enter rows and columns (1-10): ");
+    if(scanf("%d%d", &r, &c) != 2 || r <= 0 || c <= 0 || r > 10 || c > 10)
+    { printf("Invalid matrix dimensions.\n"); return 1; }
 
     printf("\nEnter first matrix:\n");
     read(a, r, c);

@@ -153,13 +153,25 @@ struct Part *deletePart(struct Part *root, char key[])
     return root;
 }
 
+int modelExists(struct Part *temp, const char key[])
+{
+    if(temp == NULL) return 0;
+    if(strcmp(temp->modelNo, key) == 0) return 1;
+    return modelExists(temp->left, key) || modelExists(temp->right, key);
+}
+
 void addPart()
 {
     struct Part *newnode;
 
     newnode = createPart();
+    if(searchPart(root, newnode->partNo) != NULL || modelExists(root, newnode->modelNo))
+    {
+        printf("\nPart Number or Model Number already exists.\n");
+        free(newnode);
+        return;
+    }
     root = insert(root, newnode);
-
     printf("\nPart added successfully.\n");
 }
 

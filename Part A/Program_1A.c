@@ -20,9 +20,10 @@ void create()
     int i;
 
     printf("Enter number of books: ");
-    scanf("%d", &N);
-
+    if(scanf("%d", &N) != 1 || N <= 0) { printf("Invalid number of books.\n"); N = 0; return; }
+    free(books);
     books = (struct Book *)malloc(N * sizeof(struct Book));
+    if(books == NULL) { printf("Memory allocation failed.\n"); N = 0; return; }
 
     for(i = 0; i < N; i++)
     {
@@ -56,6 +57,7 @@ void display()
 
     for(i = 0; i < N; i++)
     {
+        if(books[i].Status != 1) continue;
         printf("\nBook ID: %d", books[i].Book_ID);
         printf("\nTitle: %s", books[i].Title);
         printf("\nAuthor: %s", books[i].Author);

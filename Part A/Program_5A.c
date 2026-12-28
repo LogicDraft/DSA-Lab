@@ -66,8 +66,10 @@ void display(struct node *head)
     }
 }
 
+
 struct node *add(struct node *p1, struct node *p2)
 {
+    struct node *head1 = p1, *head2 = p2;
     struct node *sum, *temp, *newnode;
     int c;
 
@@ -78,7 +80,7 @@ struct node *add(struct node *p1, struct node *p2)
     p1 = p1->next;
     p2 = p2->next;
 
-    while(p1 != NULL && p2 != NULL)
+    while(p1 != head1 && p2 != head2)
     {
         if(p1->pow == p2->pow)
         {
@@ -87,7 +89,6 @@ struct node *add(struct node *p1, struct node *p2)
             if(c != 0)
             {
                 newnode = (struct node *)malloc(sizeof(struct node));
-
                 newnode->coeff = c;
                 newnode->pow = p1->pow;
 
@@ -102,7 +103,6 @@ struct node *add(struct node *p1, struct node *p2)
         else if(p1->pow > p2->pow)
         {
             newnode = (struct node *)malloc(sizeof(struct node));
-
             newnode->coeff = p1->coeff;
             newnode->pow = p1->pow;
 
@@ -115,7 +115,6 @@ struct node *add(struct node *p1, struct node *p2)
         else
         {
             newnode = (struct node *)malloc(sizeof(struct node));
-
             newnode->coeff = p2->coeff;
             newnode->pow = p2->pow;
 
@@ -127,10 +126,9 @@ struct node *add(struct node *p1, struct node *p2)
         }
     }
 
-    while(p1 != NULL && p1->pow >= 0)
+    while(p1 != head1)
     {
         newnode = (struct node *)malloc(sizeof(struct node));
-
         newnode->coeff = p1->coeff;
         newnode->pow = p1->pow;
 
@@ -139,15 +137,11 @@ struct node *add(struct node *p1, struct node *p2)
         temp = newnode;
 
         p1 = p1->next;
-
-        if(p1 == sum)
-            break;
     }
 
-    while(p2 != NULL && p2->pow >= 0)
+    while(p2 != head2)
     {
         newnode = (struct node *)malloc(sizeof(struct node));
-
         newnode->coeff = p2->coeff;
         newnode->pow = p2->pow;
 
@@ -156,13 +150,11 @@ struct node *add(struct node *p1, struct node *p2)
         temp = newnode;
 
         p2 = p2->next;
-
-        if(p2 == sum)
-            break;
     }
 
     return sum;
 }
+
 
 int main()
 {
